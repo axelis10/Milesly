@@ -1,0 +1,71 @@
+:root{
+  --celeste-200: #BFE9FF;
+  --navy: #063a57;
+  --lavanda: #EAD6FF;
+  --muted: #6b8a95;
+  --card-shadow: 0 10px 30px rgba(6,58,87,0.06);
+  --radius: 14px;
+}
+
+header{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  text-align:center;
+  background: linear-gradient(180deg, rgba(39,176,240,0.85), rgba(39,176,245,0.72));
+  padding:18px;
+  border-radius:var(--radius);
+  box-shadow:var(--card-shadow);
+  position:sticky;
+  top:18px;
+  z-index:40;
+}
+
+header h1{
+  font-family: 'Playfair Display', serif;
+  font-weight:700;
+  font-size:1.9rem;
+  color:var(--navy);
+  letter-spacing:0.2px;
+  margin:0;
+  line-height:1.05;
+}
+header h1::after{
+  content: " — Para mi vida";
+  display:block;
+  font-family: 'Poppins', sans-serif;
+  font-weight:600;
+  color:var(--muted);
+  font-size:0.85rem;
+  margin-top:6px;
+}
+
+nav{
+  width:100%;
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding-top:6px;
+}
+nav a{
+  text-decoration:none;
+  color:var(--navy);
+  background:transparent;
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:600;
+  border:1px solid transparent;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  font-size:0.95rem;
+}
+nav a[aria-current="page"]{
+  background: linear-gradient(90deg,var(--celeste-200), var(--lavanda));
+  box-shadow:0 8px 20px rgba(7,147,194,0.06);
+  border:1px solid rgba(7,147,194,0.10);
+}
+nav a:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(7,147,194,0.06);
+}

@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap');
+
+:root {
+    --rosa-suave: #FFE4F0;
+    --celeste-suave: #D0F0FF;
+    --lavanda-suave: #EAD6FF;
+    --amarillo-suave: #FFF8DC;
+    --text-color: #333;
+    --rosa-fuerte: #FF69B4;
+    --shadow: 0 8px 20px rgba(0,0,0,0.08);
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Comfortaa', cursive;
+    background: linear-gradient(180deg, #fff, #fdf9ff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    color: var(--text-color);
+}
+
+.reto-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.reto-header h1 {
+    font-size: 2rem;
+    color: var(--rosa-fuerte);
+    margin-bottom: 10px;
+}
+
+.reto-header p {
+    font-size: 1rem;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+.contenedor-reto {
+    background-color: var(--lavanda-suave);
+    padding: 30px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.instrucciones p {
+    font-size: 1rem;
+    text-align: center;
+    color: var(--text-color);
+}
+
+#zona-editable {
+    width: 100%;
+    min-height: 180px;
+    background-color: var(--rosa-suave);
+    border: 2px dashed var(--rosa-fuerte);
+    border-radius: var(--radius);
+    padding: 15px;
+    font-size: 1rem;
+    color: var(--text-color);
+    outline: none;
+    overflow-y: auto;
+}
+
+#zona-editable:empty::before {
+    content: attr(placeholder);
+    color: #a59cae;
+}
+
+#comprobar-btn {
+    background: linear-gradient(90deg, var(--rosa-fuerte), var(--lavanda-suave));
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow);
+}
+
+#comprobar-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-contenido {
+    background-color: var(--celeste-suave);
+    padding: 30px 20px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow);
+    max-width: 400px;
+    animation: popUp 0.4s ease forwards;
+}
+
+.modal-contenido h2 {
+    color: var(--rosa-fuerte);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.modal-contenido p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.modal-contenido button {
+    background: linear-gradient(90deg, var(--rosa-fuerte), var(--lavanda-suave));
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.2s ease;
+}
+
+.modal-contenido button:hover {
+    transform: translateY(-2px);
+}
+
+@keyframes popUp {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 500px) {
+    .contenedor-reto {
+        padding: 20px 15px;
+    }
+
+    #zona-editable {
+        min-height: 140px;
+    }
+
+    .reto-header h1 {
+        font-size: 1.6rem;
+    }
+}

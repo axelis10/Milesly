@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reto: Confesión desbloqueada</title>
+    <link rel="stylesheet" href="../CSS/CSS_retos/est_retos1.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Reto: Confesión desbloqueada</h1>
+      <p>Escribe algo que nunca me hayas dicho. Cuando llegues a 30 caracteres se desbloqueará y se guardará en nuestros recuerdos.</p>
+    </header>
+
+    <div class="layout">
+      <div class="card editor" aria-labelledby="lbl-area">
+        <div>
+          <label id="lbl-area" for="confession">Tu confesión para mi (Lesly):</label>
+          <p class="hint">Escribe con calma, sé sincera. Al llegar a 30 caracteres verás el reto desbloqueado.</p>
+        </div>
+
+        <textarea id="confession" placeholder="Escribe aquí algo que nunca me hayas dicho..." aria-describedby="counter" maxlength="800"></textarea>
+
+        <div class="controls" role="group" aria-label="Controles del reto">
+          <div class="counter-wrap" aria-hidden="false">
+            <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+            <div id="counter" class="ghost">0 / 30</div>
+          </div>
+
+          <button id="saveBtn" class="btn" disabled>Guardar confesión</button>
+          <button id="downloadBtn" class="btn" disabled>Descargar .txt</button>
+          <button id="clearBtn" class="btn" type="button">Limpiar</button>
+        </div>
+
+        <div id="unlocked" class="unlocked" role="status" aria-live="polite">
+          ✅ Reto completado — Guardado en nuestros recuerdos.
+        </div>
+      </div>
+
+      <aside class="side card" aria-labelledby="saved-title">
+        <h3 id="saved-title">Recuerdos guardados</h3>
+        <div class="saved-list" id="savedList" aria-live="polite"></div>
+
+        <div class="saved-actions">
+          <button id="clearAll" class="btn">Borrar todos</button>
+          <span class="ghost" id="countSaved">0 guardadas</span>
+        </div>
+
+        <footer class="note">
+          Estos recuerdos se guardan en tu navegador (local). Si quieres conservarlos para siempre, descarga las confesiones como .txt.
+        </footer>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const textarea = document.getElementById('confession');
+    const counter = document.getElementById('counter');
+    const bar = document.getElementById('bar');
+    const saveBtn = document.getElementById('saveBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const unlocked = document.getElementById('unlocked');
+    const savedList = document.getElementById('savedList');
+    const clearAll = document.getElementById('clearAll');
+    const countSaved = document.getElementById('countSaved');
+
+    const MIN = 30;
+    const STORAGE_KEY = 'confesiones_guardadas_v1';
+
+    function loadSaved(){
+      const json = localStorage.getItem(STORAGE_KEY);
+      return json ? JSON.parse(json) : [];
+    }
+
+    function saveAll(arr){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      renderSaved();
+    }
+
+    function renderSaved(){
+      const items = loadSaved();
+      savedList.innerHTML = '';
+      if(items.length === 0){
+        savedList.innerHTML = '<div class="ghost">Aún no hay confesiones guardadas.</div>';
+      } else {
+        items.slice().reverse().forEach((it, idx) => {
+          const el = document.createElement('div');
+          el.className = 'saved-item';
+          const meta = document.createElement('div');
+          meta.className = 'saved-meta';
+          const date = new Date(it.date).toLocaleString();
+          meta.innerHTML = '<span>' + escapeHtml(date) + '</span><span>Chars: ' + it.text.length + '</span>';
+          const content = document.createElement('div');
+          content.textContent = it.text;
+          const actions = document.createElement('div');
+          actions.style.display = 'flex';
+          actions.style.gap = '8px';
+          const dl = document.createElement('button');
+          dl.className = 'btn';
+          dl.textContent = 'Descargar';
+          dl.addEventListener('click', ()=> downloadText(it.text, 'confesion-' + (items.length-idx) + '.txt'));
+          const del = document.createElement('button');
+          del.className = 'btn';
+          del.textContent = 'Eliminar';
+          del.addEventListener('click', ()=>{
+            const filtered = items.filter(x => x.id !== it.id);
+            saveAll(filtered);
+          });
+
+          actions.appendChild(dl);
+          actions.appendChild(del);
+
+          el.appendChild(meta);
+          el.appendChild(content);
+          el.appendChild(actions);
+          savedList.appendChild(el);
+        });
+      }
+      countSaved.textContent = loadSaved().length + ' guardadas';
+    }
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; });
+    }
+
+    function updateCounter(){
+      const n = textarea.value.trim().length;
+      counter.textContent = n + ' / ' + MIN;
+      const pct = Math.min(100, Math.round((n / MIN) * 100));
+      bar.style.width = pct + '%';
+      const can = n >= MIN;
+      saveBtn.disabled = !can;
+      downloadBtn.disabled = !can;
+      unlocked.style.display = can ? 'block' : 'none';
+    }
+
+    textarea.addEventListener('input', updateCounter);
+
+    saveBtn.addEventListener('click', ()=>{
+      const text = textarea.value.trim();
+      if(text.length < MIN) return alert('Escribe al menos ' + MIN + ' caracteres para desbloquear.');
+      const items = loadSaved();
+      const obj = { id: Date.now() + '-' + Math.random().toString(36).slice(2,8), text, date: new Date().toISOString() };
+      items.push(obj);
+      saveAll(items);
+      textarea.value = '';
+      updateCounter();
+      saveBtn.textContent = 'Guardado ✓';
+      setTimeout(()=> saveBtn.textContent = 'Guardar confesión', 1400);
+    });
+
+    downloadBtn.addEventListener('click', ()=>{
+      const text = textarea.value.trim();
+      if(text.length < MIN) return;
+      downloadText(text, 'confesion.txt');
+    });
+
+    function downloadText(text, filename){
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      URL.revokeObjectURL(url);
+      a.remove();
+    }
+
+    clearBtn.addEventListener('click', ()=>{
+      textarea.value = '';
+      updateCounter();
+      textarea.focus();
+    });
+
+    clearAll.addEventListener('click', ()=>{
+      if(!confirm('¿Borrar todas las confesiones guardadas? Esta acción es irreversible.')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderSaved();
+    });
+
+    renderSaved();
+    updateCounter();
+  </script>
+</body>
+</html>

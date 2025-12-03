@@ -1,0 +1,121 @@
+@import url('header.css');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --header-height: 120px;
+  --max-width: 1100px;
+  --gap: 22px;
+
+  --bg: #fbfeff;
+  --card-bg: #ffffff;
+  --accent: #0793C2;
+  --accent-2: #BFE9FF;
+  --muted: #6b8a95;
+  --title: #063a57;
+  --shadow: 0 12px 30px rgba(6,58,87,0.06);
+  --radius: 12px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", 'Times New Roman', Times, serif;
+  background: linear-gradient(180deg,var(--bg), #ffffff);
+  color: #12313c;
+  -webkit-font-smoothing:antialiased;
+}
+
+main#misiones-main{
+  margin-top: calc(var(--header-height) + 18px);
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+section.intro{
+  background: linear-gradient(180deg,#ffffff,#f7fbff);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  border:1px solid rgba(8,91,138,0.03);
+  text-align: center;
+}
+section.intro h2{
+  font-family: 'Playfair Display', serif;
+  color: var(--title);
+  margin-bottom:8px;
+  font-size: 1.6rem;
+}
+section.intro p{ color:var(--muted); line-height:1.6; }
+
+section.grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items:start;
+}
+
+.column h3{
+  font-family: 'Playfair Display', serif;
+  color: var(--accent);
+  margin-bottom:10px;
+  font-size:1.15rem;
+}
+
+.card{
+  background: linear-gradient(180deg,#fff,#fcfeff);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  border:1px solid rgba(8,91,138,0.03);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(6,58,87,0.08); }
+
+.card h4{
+  margin:0;
+  color:var(--title);
+  font-family: 'Playfair Display', serif;
+  font-size:1.05rem;
+}
+
+.card p{ margin:0;color:var(--muted); font-size:0.98rem; line-height:1.45; }
+
+.btn{
+  margin-top:auto;
+  display:inline-block;
+  text-decoration:none;
+  background: linear-gradient(90deg,var(--accent-2), #e6f6ff);
+  color:var(--title);
+  padding:10px 12px;
+  border-radius:999px;
+  font-weight:700;
+  border:1px solid rgba(7,147,194,0.08);
+  text-align:center;
+  transition: transform .12s ease;
+}
+.btn:hover{ transform: translateY(-3px); }
+
+section.footnote{
+  grid-column: 1 / -1;
+  text-align:center;
+  color:var(--muted);
+  font-size:0.95rem;
+}
+
+@media (max-width: 1024px){
+  section.grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px){
+  section.grid{ grid-template-columns: 1fr; }
+  main#misiones-main{ padding:14px; margin-top: calc(var(--header-height) + 12px); }
+}
+
+a:focus, button:focus{ outline: 3px solid rgba(7,147,194,0.12); outline-offset:3px; border-radius:8px; }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reto: Espejo bonito</title>
+    <link rel="stylesheet" href="../CSS/CSS_retos/est_retos2.css">
+</head>
+<body>
+
+    <header class="reto-header">
+        <h1>Reto: Espejo bonito</h1>
+        <p>Para completar este reto tienes que escribir tres cosas hermosas sobre ti.  
+           Cuando termines, desbloquearás un mensajito especial.</p>
+    </header>
+
+    <main class="contenedor-reto">
+
+        <form class="form-espejo" id="formEspejo">
+            <label>
+                1) Algo lindo sobre ti:
+                <input type="text" name="lindo1" required>
+            </label>
+
+            <label>
+                2) Otra cosa linda sobre ti:
+                <input type="text" name="lindo2" required>
+            </label>
+
+            <label>
+                3) Una última cosa linda sobre ti:
+                <input type="text" name="lindo3" required>
+            </label>
+
+            <button type="submit">Completado ✨</button>
+        </form>
+
+        <div class="resultado" id="resultado" hidden>
+            <p class="mensaje-final">
+                ¡Reto completado! 🩷  
+                Eres hermosa, valiosa y mereces todo lo bonito del mundo.
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+      const form = document.getElementById('formEspejo');
+      const resultado = document.getElementById('resultado');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        resultado.hidden = false;
+        form.style.display = 'none';
+      });
+    </script>
+
+</body>
+</html>

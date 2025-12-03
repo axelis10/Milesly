@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reto: No borres</title>
+    <link rel="stylesheet" href="../CSS/CSS_retos/est_retos3.css">
+</head>
+<body>
+
+    <div class="reto-header">
+        <h1>Reto: No borres ❤️</h1>
+        <p>Escribe un pequeño párrafo de amor para tu vida, ¡pero cuidado! No puedes borrar las letras.</p>
+    </div>
+
+    <div class="contenedor-reto">
+        <div class="instrucciones">
+            <p>Empieza a escribir abajo. Si logras escribir sin borrar, ¡superarás el reto!</p>
+        </div>
+
+        <div id="zona-editable" contenteditable="true" spellcheck="false" placeholder="Escribe aquí tu mensaje de amor..."></div>
+
+        <button id="comprobar-btn">Comprobar</button>
+    </div>
+
+    <div id="modal-exito" class="modal" hidden>
+        <div class="modal-contenido">
+            <h2>🎉 Reto superado 🎉</h2>
+            <p>¡Lo lograste! Tu mensaje de amor ha sido escrito sin borrar ninguna letra.</p>
+            <button id="cerrar-modal">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const botonComprobar = document.getElementById('comprobar-btn');
+        const zonaEditable = document.getElementById('zona-editable');
+        const modal = document.getElementById('modal');
+        const modalCerrar = document.getElementById('modal-cerrar');
+
+        botonComprobar.addEventListener('click', () => {
+        const texto = zonaEditable.innerText.trim();
+
+        if(texto === "") {
+            alert("¡No escribiste nada! 😅 Intenta de nuevo.");
+            return;
+        }
+
+        modal.style.display = 'flex';
+        });
+
+        modalCerrar.addEventListener('click', () => {
+            modal.style.display = 'none';
+            zonaEditable.innerText = "";
+        });
+
+        modal.addEventListener('click', (e) => {
+            if(e.target === modal){
+            modal.style.display = 'none';
+            }
+        });
+
+        botonComprobar.addEventListener('mouseenter', () => {
+            botonComprobar.style.transform = 'scale(1.1)';
+        });
+        botonComprobar.addEventListener('mouseleave', () => {
+            botonComprobar.style.transform = 'scale(1)';
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            modal.style.display = 'none';
+        });
+    s</script>
+
+</body>
+</html>
